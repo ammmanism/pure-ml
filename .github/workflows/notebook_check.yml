@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: checkout@v3
+    - uses: actions/checkout@v3
     
     - name: Set up Python
       uses: setup-python@v4
@@ -29,4 +29,4 @@ jobs:
 
     - name: Execute Notebooks with Timeouts
       run: |
-        find notebooks/ -name "*.ipynb" -not -path "*/.*" | xargs -I {} jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=600 "{}" || echo "Some notebooks failed execution"
+        find notebooks/ -name "*.ipynb" -not -path "*/.*" | xargs -I {} jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=600 "{}"

@@ -21,5 +21,5 @@ __all__ = [
     "l1_penalty",
     "l2_penalty",
     "elasticnet_penalty",
-    "utils"
+    "utils",
 ]

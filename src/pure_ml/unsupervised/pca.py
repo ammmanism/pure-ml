@@ -6,13 +6,12 @@ Contains the PCA class implementing dimensionality reduction using PCA.
 
 import numpy as np
 from typing import Optional
-from ..math.linear_algebra import power_iteration
 
 
 class PCA:
     """
     Principal Component Analysis for dimensionality reduction.
-    
+
     Attributes:
         n_components (int): Number of principal components to keep
         components_ (np.ndarray): Principal axes in feature space
@@ -25,7 +24,7 @@ class PCA:
     def __init__(self, n_components: Optional[int] = None):
         """
         Initialize the PCA model.
-        
+
         Args:
             n_components: Number of components to keep (if None, keep all components)
         """
@@ -36,13 +35,13 @@ class PCA:
         self.cum_explained_variance_ratio_ = None
         self.mean_ = None
 
-    def fit(self, X: np.ndarray) -> 'PCA':
+    def fit(self, X: np.ndarray) -> "PCA":
         """
         Fit the PCA model to training data.
-        
+
         Args:
             X: Training data of shape (n_samples, n_features)
-            
+
         Returns:
             Self (for method chaining)
         """
@@ -50,11 +49,13 @@ class PCA:
             raise ValueError(f"X must be 2-dimensional, got shape {X.shape}")
 
         n_samples, n_features = X.shape
-        
+
         if self.n_components is None:
             self.n_components = min(n_samples, n_features)
         elif self.n_components > min(n_samples, n_features):
-            raise ValueError(f"n_components must be <= min(n_samples, n_features) = {min(n_samples, n_features)}")
+            raise ValueError(
+                f"n_components must be <= min(n_samples, n_features) = {min(n_samples, n_features)}"
+            )
         elif self.n_components <= 0:
             raise ValueError("n_components must be positive")
 
@@ -76,9 +77,9 @@ class PCA:
         eigenvectors = eigenvectors[:, sorted_indices]
 
         # Keep only the top n_components
-        self.components_ = eigenvectors[:, :self.n_components].T
-        self.explained_variance_ = eigenvalues[:self.n_components]
-        
+        self.components_ = eigenvectors[:, : self.n_components].T
+        self.explained_variance_ = eigenvalues[: self.n_components]
+
         # Calculate explained variance ratio
         total_variance = np.sum(eigenvalues)
         self.explained_variance_ratio_ = self.explained_variance_ / total_variance
@@ -89,32 +90,34 @@ class PCA:
     def transform(self, X: np.ndarray) -> np.ndarray:
         """
         Transform the data to the principal component space.
-        
+
         Args:
             X: Input data of shape (n_samples, n_features)
-            
+
         Returns:
             Transformed data of shape (n_samples, n_components)
         """
         if self.components_ is None:
             raise ValueError("Model has not been fitted yet. Call fit() first.")
-        
+
         if X.ndim != 2 or X.shape[1] != self.mean_.shape[0]:
-            raise ValueError(f"X must have {self.mean_.shape[0]} features, got {X.shape[1]}")
+            raise ValueError(
+                f"X must have {self.mean_.shape[0]} features, got {X.shape[1]}"
+            )
 
         # Center the data using the training mean
         X_centered = X - self.mean_
-        
+
         # Project onto principal components
         return X_centered @ self.components_.T
 
     def fit_transform(self, X: np.ndarray) -> np.ndarray:
         """
         Fit the PCA model and transform the data in one step.
-        
+
         Args:
             X: Training data of shape (n_samples, n_features)
-            
+
         Returns:
             Transformed data of shape (n_samples, n_components)
         """
@@ -123,21 +126,23 @@ class PCA:
     def inverse_transform(self, X_transformed: np.ndarray) -> np.ndarray:
         """
         Transform data back to original space.
-        
+
         Args:
             X_transformed: Data in principal component space of shape (n_samples, n_components)
-            
+
         Returns:
             Data in original space of shape (n_samples, n_original_features)
         """
         if self.components_ is None:
             raise ValueError("Model has not been fitted yet. Call fit() first.")
-        
+
         if X_transformed.ndim != 2 or X_transformed.shape[1] != self.n_components:
-            raise ValueError(f"X_transformed must have {self.n_components} features, got {X_transformed.shape[1]}")
+            raise ValueError(
+                f"X_transformed must have {self.n_components} features, got {X_transformed.shape[1]}"
+            )
 
         # Project back to original space
         X_reconstructed = X_transformed @ self.components_
-        
+
         # Add back the mean
         return X_reconstructed + self.mean_

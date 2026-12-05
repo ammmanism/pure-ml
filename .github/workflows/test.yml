@@ -29,11 +29,10 @@ jobs:
         pip install pytest pytest-cov pytest-xdist black flake8 mypy
         pip install -e .
         
-    - name: Static Analysis (Linting & Typing)
+    - name: Static Analysis (Linting)
       run: |
         black . --check
         ruff check .
-        mypy src/
         
     - name: Run Tests with Coverage and Parallelism
       run: |

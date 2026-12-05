@@ -6,6 +6,7 @@ Implements Gaussian elimination, power iteration, and SVD from first principles.
 import numpy as np
 from typing import Tuple
 
+
 def gaussian_elimination(A: np.ndarray, b: np.ndarray) -> np.ndarray:
     """
     Solve the linear system Ax = b using Gaussian elimination with partial pivoting.
@@ -39,7 +40,9 @@ def gaussian_elimination(A: np.ndarray, b: np.ndarray) -> np.ndarray:
             b[[i, max_idx]] = b[[max_idx, i]]
 
         if np.isclose(A[i, i], 0.0):
-            raise ValueError("Matrix is singular or nearly singular; no unique solution.")
+            raise ValueError(
+                "Matrix is singular or nearly singular; no unique solution."
+            )
 
         # Eliminate column below pivot
         pivot = A[i, i]
@@ -51,12 +54,14 @@ def gaussian_elimination(A: np.ndarray, b: np.ndarray) -> np.ndarray:
     # Back substitution
     x = np.zeros(n)
     for i in range(n - 1, -1, -1):
-        x[i] = (b[i] - np.dot(A[i, i+1:], x[i+1:])) / A[i, i]
+        x[i] = (b[i] - np.dot(A[i, i + 1 :], x[i + 1 :])) / A[i, i]
 
     return x
 
 
-def power_iteration(A: np.ndarray, max_iter: int = 1000, tol: float = 1e-7) -> Tuple[float, np.ndarray]:
+def power_iteration(
+    A: np.ndarray, max_iter: int = 1000, tol: float = 1e-7
+) -> Tuple[float, np.ndarray]:
     """
     Find the dominant eigenvalue and corresponding eigenvector using power iteration.
 
@@ -137,7 +142,7 @@ def svd(A: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
 
 if __name__ == "__main__":
     np.set_printoptions(precision=4, suppress=True)
-    print("🔹 Linear Algebra Utilities Demo\n" + "="*40)
+    print("🔹 Linear Algebra Utilities Demo\n" + "=" * 40)
 
     # 1. Gaussian Elimination
     print("\n📐 1. Gaussian Elimination")
@@ -156,14 +161,20 @@ if __name__ == "__main__":
     true_lam, true_v = np.linalg.eig(A_eig)
     idx = np.argmax(np.abs(true_lam))
     print(f"   A =\n{A_eig}")
-    print(f"   ✅ Dominant eigenvalue (ours): {lam:.4f} | (numpy ref): {true_lam[idx]:.4f}")
-    print(f"   ✅ Eigenvector alignment: {np.abs(np.dot(v_eig, true_v[:, idx])):.4f} (should be ~1.0)")
+    print(
+        f"   ✅ Dominant eigenvalue (ours): {lam:.4f} | (numpy ref): {true_lam[idx]:.4f}"
+    )
+    print(
+        f"   ✅ Eigenvector alignment: {np.abs(np.dot(v_eig, true_v[:, idx])):.4f} (should be ~1.0)"
+    )
 
     # 3. SVD
     print("\n📊 3. SVD (Economy)")
     A_svd = np.array([[3, 2, 2], [2, 3, -2]])
     U, S, Vt = svd(A_svd)
     A_reconstructed = U @ np.diag(S) @ Vt
-    print(f"   Original A shape: {A_svd.shape} | Reconstructed error: {np.linalg.norm(A_svd - A_reconstructed):.2e}")
+    print(
+        f"   Original A shape: {A_svd.shape} | Reconstructed error: {np.linalg.norm(A_svd - A_reconstructed):.2e}"
+    )
     print(f"   U shape: {U.shape} | S shape: {S.shape} | Vt shape: {Vt.shape}")
     print(f"   Singular values: {S}")

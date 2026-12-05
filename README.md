@@ -1,8 +1,4 @@
 <!-- markdownlint-disable MD033 MD041 MD013 -->
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ammmanism/pure-ml/main/docs/assets/banner.png" alt="Pure-ML" width="800">
-</p>
-
 <h1 align="center">🧠 Pure-ML</h1>
 <h3 align="center"><i>Implementing Machine Learning from First Principles with NumPy</i></h3>
 
@@ -12,10 +8,9 @@
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License"></a>
   <a href="https://github.com/psf/black"><img src="https://img.shields.io/badge/code%20style-black-000000?style=for-the-badge" alt="Code style: black"></a>
   <a href="https://github.com/ammmanism/pure-ml/actions"><img src="https://img.shields.io/github/actions/workflow/status/ammmanism/pure-ml/test.yml?style=for-the-badge&logo=github" alt="CI Status"></a>
-  <a href="https://codecov.io/gh/ammmanism/ml-from-scratch-lab"><img src="https://img.shields.io/codecov/c/github/ammmanism/ml-from-scratch-lab?style=for-the-badge&logo=codecov" alt="Code Coverage"></a>
-  <a href="https://github.com/ammmanism/ml-from-scratch-lab/stargazers"><img src="https://img.shields.io/github/stars/ammmanism/ml-from-scratch-lab?style=for-the-badge&logo=github" alt="GitHub Stars"></a>
-  <a href="https://colab.research.google.com/github/ammmanism/ml-from-scratch-lab"><img src="https://img.shields.io/badge/Open%20in-Colab-F9AB00?style=for-the-badge&logo=googlecolab" alt="Open In Colab"></a>
-  <a href="https://discord.gg/yourlink"><img src="https://img.shields.io/discord/1234567890?style=for-the-badge&logo=discord&label=Discord" alt="Discord"></a>
+  <a href="https://codecov.io/gh/ammmanism/pure-ml"><img src="https://img.shields.io/codecov/c/github/ammmanism/pure-ml?style=for-the-badge&logo=codecov" alt="Code Coverage"></a>
+  <a href="https://github.com/ammmanism/pure-ml/stargazers"><img src="https://img.shields.io/github/stars/ammmanism/pure-ml?style=for-the-badge&logo=github" alt="GitHub Stars"></a>
+  <a href="https://colab.research.google.com/github/ammmanism/pure-ml"><img src="https://img.shields.io/badge/Open%20in-Colab-F9AB00?style=for-the-badge&logo=googlecolab" alt="Open In Colab"></a>
 </p>
 
 <p align="center">
@@ -143,8 +138,8 @@ graph TB
 
 #### 1. Clone the Repository
 ```bash
-git clone https://github.com/ammmanism/ml-from-scratch-lab.git
-cd ml-from-scratch-lab
+git clone https://github.com/ammmanism/pure-ml.git
+cd pure-ml
 ```
 
 #### 2. Create and Activate a Virtual Environment (Recommended)
@@ -182,8 +177,8 @@ python -c "from pure_ml import __version__; print(__version__)"
 
 ### Docker (Alternative)
 ```bash
-docker build -t ml-from-scratch-lab .
-docker run -it --rm -p 8888:8888 ml-from-scratch-lab
+docker build -t pure-ml .
+docker run -it --rm -p 8888:8888 pure-ml
 ```
 
 ### Google Colab
@@ -546,10 +541,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full details.
 
 ## 💬 Community & Support
 
-- **Discord**: [Join our server](https://discord.gg/yourlink) for real-time discussions.
+- **Discord**: removed — no real server exists yet.
 - **Twitter**: Follow [@mlscratchlab](https://twitter.com/mlscratchlab) for updates.
-- **GitHub Discussions**: Ask questions, share ideas, or show off your experiments in the [Discussions](https://github.com/ammmanism/ml-from-scratch-lab/discussions) tab.
-- **Issues**: Report bugs or request features via [GitHub Issues](https://github.com/ammmanism/ml-from-scratch-lab/issues).
+- **GitHub Discussions**: Ask questions, share ideas, or show off your experiments in the [Discussions](https://github.com/ammmanism/pure-ml/discussions) tab.
+- **Issues**: Report bugs or request features via [GitHub Issues](https://github.com/ammmanism/pure-ml/issues).
 
 ### Code of Conduct
 Please note that this project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
@@ -565,13 +560,13 @@ This project is licensed under the **MIT License** – see the [LICENSE](LICENSE
 If you use this repository in your research or teaching, please cite it as:
 
 ```bibtex
-@misc{ml-from-scratch-lab,
+@misc{pure-ml,
   author = {Amman Hussain Ansari},
   title = {ML From Scratch Lab: Implementing Machine Learning from First Principles with NumPy},
   year = {2025},
   publisher = {GitHub},
   journal = {GitHub repository},
-  howpublished = {\url{https://github.com/ammmanism/ml-from-scratch-lab}}
+  howpublished = {\url{https://github.com/ammmanism/pure-ml}}
 }
 ```
 
@@ -580,8 +575,8 @@ If you use this repository in your research or teaching, please cite it as:
 ## 🌟 Star History
 
 <p align="center">
-  <a href="https://star-history.com/#ammmanism/ml-from-scratch-lab&Date">
-    <img src="https://api.star-history.com/svg?repos=ammmanism/ml-from-scratch-lab&type=Date" alt="Star History Chart">
+  <a href="https://star-history.com/#ammmanism/pure-ml&Date">
+    <img src="https://api.star-history.com/svg?repos=ammmanism/pure-ml&type=Date" alt="Star History Chart">
   </a>
 </p>
 
@@ -593,6 +588,5 @@ If you use this repository in your research or teaching, please cite it as:
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ammmanism/ml-from-scratch-lab/main/docs/assets/footer.png" width="600">
-</p>
+  </p>
 ```
